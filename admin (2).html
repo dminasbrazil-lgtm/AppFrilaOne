@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="theme-color" content="#0D1B3E"/>
+<title>FrilaOne · Painel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#F4F6FB;color:#0D1B3E;min-height:100vh;max-width:480px;margin:0 auto;padding-bottom:40px}
+.hide{display:none!important}
+.top{background:#0D1B3E;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px;border-radius:0 0 22px 22px;position:relative}
+.top small{color:#F07A32;font-weight:800;font-size:11px;letter-spacing:1px}
+.top h1{font-size:20px;margin-top:2px}
+.top p{font-size:11px;opacity:.7;margin-top:2px}
+.top .acoes{position:absolute;right:14px;top:calc(18px + env(safe-area-inset-top));display:flex;gap:8px}
+.top button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:7px 11px;font:700 12px 'Plus Jakarta Sans',Arial,sans-serif;cursor:pointer}
+.tabs{display:flex;gap:6px;padding:12px 16px 4px}
+.tabs div{flex:1;text-align:center;padding:9px 0;border-radius:12px;font-size:12px;font-weight:800;background:#fff;border:1.5px solid #D5DCEB;color:#6B7A99;cursor:pointer}
+.tabs .on{border-color:#F07A32;background:#FFF1E8;color:#F07A32}
+.card{background:#fff;border:1px solid #E3E8F2;border-radius:16px;margin:10px 16px 0;padding:14px}
+.card h2{font-size:13px;font-weight:800;margin-bottom:10px}
+.meta{border:1.5px solid #F07A32}
+.big{font-size:32px;font-weight:800;color:#F07A32;line-height:1.1}
+.big span{font-size:14px;color:#6B7A99;font-weight:700}
+.bar{height:9px;background:#E8ECF5;border-radius:6px;margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#F07A32;border-radius:6px;transition:width .4s}
+.bar.nav i{background:#0D1B3E}
+.s{font-size:11px;color:#6B7A99}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:#F4F6FB;border-radius:12px;padding:10px}
+.k b{font-size:22px;display:block}
+.k em{font-style:normal;font-size:11px;color:#6B7A99}
+.row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:10px}
+.stp{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.stp button{width:26px;height:26px;border-radius:8px;border:1.5px solid #F07A32;background:#fff;color:#F07A32;font-weight:800;font-size:15px;cursor:pointer;line-height:1}
+.chart{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:6px}
+.chart div{flex:1;background:#0D1B3E;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart div.hoje{background:#F07A32}
+.chart div span{position:absolute;top:-14px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;color:#6B7A99}
+.eixo{display:flex;gap:4px;margin-top:3px}
+.eixo span{flex:1;text-align:center;font-size:8px;color:#6B7A99}
+.login{padding:calc(40px + env(safe-area-inset-top)) 22px 30px}
+.login h1{font-size:22px;margin-bottom:4px}
+.login p{font-size:13px;color:#6B7A99;margin-bottom:18px}
+input[type=email],input[type=password],input[type=search],input[type=text]{width:100%;padding:13px 14px;border:1.5px solid #D5DCEB;border-radius:12px;font:600 14px 'Plus Jakarta Sans',Arial,sans-serif;background:#fff;margin-bottom:10px;color:#0D1B3E}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;background:#F07A32;color:#fff;font:800 14px 'Plus Jakarta Sans',Arial,sans-serif;cursor:pointer;margin-top:2px}
+.btn.sec{background:#fff;color:#0D1B3E;border:1.5px solid #D5DCEB;margin-top:10px}
+.btn:disabled{opacity:.6}
+.erro{background:#FEE2E2;color:#991B1B;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:600;margin:10px 0;line-height:1.45}
+.aviso{background:#FFF7ED;color:#9A3412;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:600;margin:10px 16px 0;line-height:1.45}
+.pessoa{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #EEF1F7}
+.pessoa:first-of-type{border-top:none}
+.av{width:38px;height:38px;border-radius:50%;background:#F07A32;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.pn{flex:1;min-width:0}
+.pn b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn span{font-size:11px;color:#6B7A99}
+.tag{font-size:10px;font-weight:800;border-radius:8px;padding:3px 8px;background:#E8ECF5;color:#0D1B3E;white-space:nowrap}
+.tag.prestador{background:#FFF1E8;color:#C2410C}
+.tag.negocio{background:#0D1B3E;color:#fff}
+.pessoa a{color:#F07A32;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}
+.vazio{font-size:12px;color:#6B7A99;padding:6px 0}
+.den{border-top:1px solid #EEF1F7;padding:10px 0;font-size:12px;line-height:1.5}
+.den:first-of-type{border-top:none}
+.den b{font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="v-login" class="login hide">
+  <small style="color:#F07A32;font-weight:800;font-size:11px;letter-spacing:1px">FRILAONE</small>
+  <h1>Painel do administrador</h1>
+  <p>Entre com a conta do dono do app.</p>
+  <input id="l-email" type="email" placeholder="E-mail" autocomplete="username" inputmode="email"/>
+  <input id="l-senha" type="password" placeholder="Senha" autocomplete="current-password"/>
+  <button class="btn" id="l-entrar" onclick="entrarEmail()">Entrar</button>
+  <button class="btn sec" id="l-google" onclick="entrarGoogle()">Entrar com Google</button>
+  <div id="l-erro"></div>
+</div>
+
+<!-- PAINEL -->
+<div id="v-painel" class="hide">
+  <div class="top">
+    <small>PAINEL ADMIN</small>
+    <h1 id="t-titulo">Números</h1>
+    <p id="t-sub">Carregando…</p>
+    <div class="acoes"><button onclick="carregar()">Atualizar</button><button onclick="sair()">Sair</button></div>
+  </div>
+  <div class="tabs">
+    <div id="tab-numeros" class="on" onclick="aba('numeros')">Números</div>
+    <div id="tab-pessoas" onclick="aba('pessoas')">Pessoas</div>
+    <div id="tab-pend" onclick="aba('pend')">Pendências</div>
+  </div>
+  <div id="avisos"></div>
+  <div id="msg"></div>
+
+  <div id="a-numeros">
+    <div class="card meta">
+      <h2>🎯 Meta da semana: prestadores</h2>
+      <div class="big"><b id="m-feitos" style="font-size:32px;font-weight:800;color:#F07A32">0</b> <span>de <b id="m-alvo" style="color:#0D1B3E">7</b> nesta semana</span></div>
+      <div class="bar"><i id="m-barra" style="width:0%"></i></div>
+      <div class="s" id="m-texto"></div>
+      <div class="stp"><span class="s">Meta da semana:</span><button onclick="mudaMeta(-1)">−</button><button onclick="mudaMeta(1)">+</button></div>
+    </div>
+    <div class="card">
+      <h2>Metas até o fim do ano</h2>
+      <div class="row"><span>Prestadores</span><span id="y-p">0 / 30</span></div><div class="bar nav"><i id="y-pb" style="width:0"></i></div>
+      <div class="row"><span>Lojas</span><span id="y-l">0 / 10</span></div><div class="bar nav"><i id="y-lb" style="width:0"></i></div>
+      <div class="row"><span>Usuários</span><span id="y-u">0 / 100</span></div><div class="bar nav"><i id="y-ub" style="width:0"></i></div>
+    </div>
+    <div class="card">
+      <h2>Cadastros</h2>
+      <div class="grid" id="g-cad"></div>
+    </div>
+    <div class="card">
+      <h2>Novos cadastros nos últimos 14 dias</h2>
+      <div class="chart" id="grafico"></div>
+      <div class="eixo" id="eixo"></div>
+    </div>
+    <div class="card">
+      <h2>Movimento no app</h2>
+      <div class="grid">
+        <div class="k"><b id="n-vagas">–</b><em>Vagas abertas</em></div>
+        <div class="k"><b id="n-cham">–</b><em>Chamados hoje</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="a-pessoas" class="hide">
+    <div class="card">
+      <input id="busca" type="search" placeholder="Buscar por nome…" oninput="listaPessoas()" style="margin-bottom:6px"/>
+      <div class="s" id="p-cont" style="margin-bottom:6px"></div>
+      <div id="p-lista"></div>
+    </div>
+  </div>
+
+  <div id="a-pend" class="hide">
+    <div class="card"><h2>🚩 Denúncias pendentes</h2><div id="d-lista"><div class="vazio">Carregando…</div></div></div>
+    <div class="card"><h2>🪪 Verificações de identidade enviadas</h2><div id="v-lista"><div class="vazio">Carregando…</div></div></div>
+    <p class="s" style="text-align:center;margin:12px 16px 0">Nesta versão as pendências são só para consulta. Ocultar/suspender vem na próxima etapa.</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+if(typeof firebase === 'undefined'){
+  document.body.innerHTML = '<div style="padding:60px 24px;font-family:Arial,sans-serif;color:#0D1B3E"><div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#F07A32">FRILAONE</div><h1 style="font-size:20px;margin:6px 0 10px">Painel não carregou</h1><p style="font-size:14px;line-height:1.5;color:#6B7A99">Não consegui carregar o Firebase. Abra o painel pelo endereço <b>frilaone.com.br/admin.html</b> no navegador (Chrome), com internet. Abrir o arquivo pela prévia do chat ou direto do celular não funciona.</p></div>';
+  throw new Error('firebase indisponível');
+}
+var DONO = 'frilaoneapp@gmail.com';
+var CFG = {
+  apiKey: "AIzaSyA87hoij-A4YkjhHmKbsIUIpbW3E9T1KT0",
+  authDomain: "frilaone-e6247.firebaseapp.com",
+  projectId: "frilaone-e6247",
+  storageBucket: "frilaone-e6247.firebasestorage.app",
+  messagingSenderId: "695357936349",
+  appId: "1:695357936349:web:6d61c1e9f69479e50f8134"
+};
+// App com nome próprio: o login do painel é separado do login do app (sair aqui não desloga o app).
+var app = firebase.initializeApp(CFG, 'admin');
+var auth = app.auth(), db = app.firestore();
+var DIA = 86400000;
+var DADOS = { usuarios: [], vagas: null, chamados: null, denuncias: null, verif: null };
+var TIPOS = { prestador:'Prestador', negocio:'Loja', empresa:'Empresa', academico:'Acadêmico', trabalhador:'Pessoa física', '':'Sem tipo' };
+
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toMs(v){ return (v && v.toMillis) ? v.toMillis() : (typeof v === 'number' ? v : 0); }
+function rel(ms){
+  if(!ms) return 'data desconhecida';
+  var m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if(m < 1) return 'agora'; if(m < 60) return 'há ' + m + ' min';
+  if(m < 1440) return 'há ' + Math.floor(m / 60) + ' h';
+  return 'há ' + Math.floor(m / 1440) + ' d';
+}
+function inicioDoDia(ms){ var d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+function inicioDaSemana(ms){ var d = new Date(ms), dia = (d.getDay() + 6) % 7; return new Date(d.getFullYear(), d.getMonth(), d.getDate() - dia).getTime(); }   // segunda-feira 00:00
+
+// ───── login ─────
+function mostrar(v){ $('v-login').classList.toggle('hide', v !== 'login'); $('v-painel').classList.toggle('hide', v !== 'painel'); }
+function erroLogin(t){ $('l-erro').innerHTML = t ? '<div class="erro">' + esc(t) + '</div>' : ''; }
+function msgErro(e){
+  var c = (e && e.code) || '';
+  if(c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') return 'E-mail ou senha incorretos. Se você entra no app pelo Google, toque em "Entrar com Google".';
+  if(c === 'auth/too-many-requests') return 'Muitas tentativas. Espere uns minutos e tente de novo.';
+  if(c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return '';
+  if(c === 'auth/unauthorized-domain') return 'Este endereço não está autorizado para login com Google. Abra o painel por frilaone.com.br/admin.html.';
+  if(c === 'auth/network-request-failed') return 'Sem internet. Verifique a conexão.';
+  return 'Não consegui entrar agora. (' + (c || (e && e.message) || 'erro') + ')';
+}
+function entrarEmail(){
+  var em = $('l-email').value.trim(), se = $('l-senha').value;
+  if(!em || !se){ erroLogin('Digite o e-mail e a senha.'); return; }
+  erroLogin(''); $('l-entrar').disabled = true;
+  auth.signInWithEmailAndPassword(em, se).catch(function(e){ erroLogin(msgErro(e)); }).then(function(){ $('l-entrar').disabled = false; });
+}
+function entrarGoogle(){
+  erroLogin('');
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){ erroLogin(msgErro(e)); });
+}
+function sair(){ auth.signOut(); }
+
+auth.onAuthStateChanged(function(u){
+  if(!u){ mostrar('login'); return; }
+  var mail = (u.email || '').toLowerCase();
+  if(mail !== DONO){
+    mostrar('login');
+    erroLogin('Sem permissão: este painel é só para ' + DONO + '. Você entrou como ' + (mail || 'outra conta') + '.');
+    auth.signOut(); return;
+  }
+  mostrar('painel');
+  $('t-sub').textContent = 'Conectado como ' + mail;
+  carregar();
+});
+
+// ───── abas ─────
+var ABA = 'numeros';
+function aba(n){
+  ABA = n;
+  ['numeros','pessoas','pend'].forEach(function(k){ $('a-' + k).classList.toggle('hide', k !== n); $('tab-' + k).classList.toggle('on', k === n); });
+  $('t-titulo').textContent = n === 'numeros' ? 'Números' : n === 'pessoas' ? 'Pessoas' : 'Pendências';
+}
+
+// ───── dados ─────
+var NEGADOS = [];
+function semPermissao(nome){ if(NEGADOS.indexOf(nome) < 0) NEGADOS.push(nome); }
+function carregar(){
+  $('t-sub').textContent = 'Atualizando…';
+  NEGADOS = [];
+  var ps = [];
+  ps.push(db.collection('usuarios').limit(5000).get().then(function(sn){ DADOS.usuarios = sn.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; }); }).catch(function(){ semPermissao('usuários'); }));
+  ps.push(db.collection('vagas').where('ativa','==',true).limit(1000).get().then(function(sn){
+    var agora = Date.now(); var n = 0;
+    sn.forEach(function(d){ var v = d.data(), c = toMs(v.criadoEm), exp = Number(v.expiraEm) || (c ? c + 7*DIA : 0); if(!exp || agora <= exp) n++; });
+    DADOS.vagas = n; }).catch(function(){ DADOS.vagas = null; semPermissao('vagas'); }));
+  ps.push(db.collection('chamados').limit(500).get().then(function(sn){
+    var h0 = inicioDoDia(Date.now()), n = 0; sn.forEach(function(d){ if(toMs(d.data().criadoEm) >= h0) n++; }); DADOS.chamados = n; }).catch(function(){ DADOS.chamados = null; semPermissao('chamados'); }));
+  ps.push(db.collection('denuncias').limit(300).get().then(function(sn){ DADOS.denuncias = sn.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; }); }).catch(function(){ DADOS.denuncias = null; semPermissao('denúncias'); }));
+  ps.push(db.collection('verificacoes').limit(300).get().then(function(sn){ DADOS.verif = sn.docs.map(function(d){ var x = d.data() || {}; return { uid: d.id, dataEnvio: x.dataEnvio, cpfValido: x.cpfValido }; }); }).catch(function(){ DADOS.verif = null; semPermissao('verificações'); }));
+  Promise.all(ps).then(function(){
+    var neg = NEGADOS.length ? '<div class="aviso">O banco negou a leitura de: ' + esc(NEGADOS.join(', ')) + '. Confira se o e-mail do dono está verificado e se as regras mais novas (v19) estão publicadas.</div>' : '';
+    var u = auth.currentUser;
+    var ver = (u && !u.emailVerified) ? '<div class="aviso">⚠️ O e-mail ' + esc(u.email) + ' ainda não está verificado. Sem isso, o banco não libera as denúncias, as verificações e os chamados.'
+      + '<button class="btn" style="margin-top:10px" onclick="enviarVerificacao()">1) Enviar e-mail de verificação</button>'
+      + '<button class="btn sec" onclick="jaVerifiquei()">2) Já toquei no link, atualizar</button></div>' : '';
+    $('avisos').innerHTML = ver + neg;
+    $('t-sub').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + ' · ' + DADOS.usuarios.length + ' contas';
+    desenhar();
+  });
+}
+
+function msg(t){ $('msg').innerHTML = t ? '<div class="aviso">' + esc(t) + '</div>' : ''; }
+function enviarVerificacao(){
+  var u = auth.currentUser; if(!u) return;
+  u.sendEmailVerification().then(function(){ msg('Enviei um e-mail de verificação para ' + u.email + '. Abra o Gmail (olhe também o spam), toque no link e volte aqui para tocar em "2) Já toquei no link".'); })
+   .catch(function(e){ msg('Não consegui enviar agora (' + ((e && e.code) || 'erro') + '). Tente de novo em alguns minutos.'); });
+}
+function jaVerifiquei(){
+  var u = auth.currentUser; if(!u) return;
+  u.reload().then(function(){ return u.getIdToken(true); }).then(function(){
+    msg(u.emailVerified ? '✅ E-mail verificado! Atualizando os números…' : 'Ainda não aparece como verificado. Toque primeiro no link do e-mail e tente de novo.');
+    carregar();
+  }).catch(function(){ msg('Não consegui atualizar agora. Tente de novo.'); });
+}
+function criadoValido(u){ return (u.cadastroReparado === true) ? 0 : toMs(u.criadoEm); }   // conta "reparada" tem data falsa: não conta como nova
+function metaSemana(){ var n = parseInt(localStorage.getItem('adm_meta_semana') || '7', 10); return (n >= 1 && n <= 99) ? n : 7; }
+function mudaMeta(d){ var n = Math.max(1, Math.min(99, metaSemana() + d)); try{ localStorage.setItem('adm_meta_semana', String(n)); }catch(e){} desenhar(); }
+
+function desenhar(){
+  var U = DADOS.usuarios, agora = Date.now(), h0 = inicioDoDia(agora), s0 = inicioDaSemana(agora), sp0 = s0 - 7*DIA;
+  var porTipo = { prestador:0, negocio:0, empresa:0, academico:0, trabalhador:0, '':0 };
+  var hoje = 0, sete = 0, prestSem = 0, prestAnt = 0;
+  U.forEach(function(u){
+    var t = (u.tipo in porTipo) ? u.tipo : ''; porTipo[t]++;
+    var c = criadoValido(u);
+    if(c >= h0) hoje++;
+    if(c >= agora - 7*DIA) sete++;
+    if(u.tipo === 'prestador'){ if(c >= s0) prestSem++; else if(c >= sp0) prestAnt++; }
+  });
+  // meta da semana
+  var alvo = metaSemana(), falta = Math.max(0, alvo - prestSem);
+  $('m-feitos').textContent = prestSem; $('m-alvo').textContent = alvo;
+  $('m-barra').style.width = Math.min(100, Math.round(prestSem / alvo * 100)) + '%';
+  var diasAteDomingo = 7 - ((new Date().getDay() + 6) % 7) - 1;
+  $('m-texto').textContent = (falta > 0 ? 'Faltam ' + falta + ' até domingo' + (diasAteDomingo > 0 ? ' (' + diasAteDomingo + ' dia' + (diasAteDomingo === 1 ? '' : 's') + ')' : ' (hoje!)') : '✅ Meta da semana batida!') + ' · semana passada: ' + prestAnt;
+  // metas do ano
+  function meta(id, v, m){ $(id).textContent = v + ' / ' + m; $(id + 'b').style.width = Math.min(100, Math.round(v / m * 100)) + '%'; }
+  meta('y-p', porTipo.prestador, 30); meta('y-l', porTipo.negocio, 10); meta('y-u', U.length, 100);
+  // cartões
+  var cards = [['Novos hoje', hoje], ['Últimos 7 dias', sete], ['Prestadores', porTipo.prestador], ['Lojas', porTipo.negocio], ['Empresas', porTipo.empresa], ['Pessoas físicas', porTipo.trabalhador], ['Acadêmicos', porTipo.academico]];
+  if(porTipo[''] > 0) cards.push(['Sem tipo definido', porTipo['']]);
+  $('g-cad').innerHTML = cards.map(function(c){ return '<div class="k"><b>' + c[1] + '</b><em>' + c[0] + '</em></div>'; }).join('');
+  // gráfico 14 dias
+  var dias = [], i;
+  for(i = 13; i >= 0; i--) dias.push(h0 - i*DIA);
+  var cont = dias.map(function(d0){ var n = 0; U.forEach(function(u){ var c = criadoValido(u); if(c >= d0 && c < d0 + DIA) n++; }); return n; });
+  var mx = Math.max.apply(null, cont.concat([1]));
+  $('grafico').innerHTML = cont.map(function(n, j){ return '<div class="' + (j === 13 ? 'hoje' : '') + '" style="height:' + Math.max(3, Math.round(n / mx * 100)) + '%">' + (n ? '<span>' + n + '</span>' : '') + '</div>'; }).join('');
+  $('eixo').innerHTML = dias.map(function(d0){ return '<span>' + new Date(d0).getDate() + '</span>'; }).join('');
+  // movimento
+  $('n-vagas').textContent = DADOS.vagas == null ? '–' : DADOS.vagas;
+  $('n-cham').textContent = DADOS.chamados == null ? '–' : DADOS.chamados;
+  listaPessoas(); listaPend();
+}
+
+function listaPessoas(){
+  var q = ($('busca').value || '').trim().toLowerCase();
+  var U = DADOS.usuarios.slice().sort(function(a, b){ return criadoValido(b) - criadoValido(a); });
+  if(q) U = U.filter(function(u){ return String(u.nome || '').toLowerCase().indexOf(q) >= 0; });
+  $('p-cont').textContent = U.length + ' pessoa' + (U.length === 1 ? '' : 's') + (q ? ' encontrada' + (U.length === 1 ? '' : 's') : ' · mais recentes primeiro');
+  $('p-lista').innerHTML = U.slice(0, 100).map(function(u){
+    var nome = u.nome || '(sem nome)', t = (u.tipo in TIPOS) ? u.tipo : '';
+    var foto = u.foto ? '<img src="' + esc(u.foto) + '" alt=""/>' : esc(nome.charAt(0).toUpperCase());
+    var onde = [u.bairro, u.cidade].filter(Boolean).join(' · ');
+    var c = criadoValido(u);
+    return '<div class="pessoa"><div class="av">' + foto + '</div><div class="pn"><b>' + esc(nome) + '</b><span>' + esc(onde ? onde + ' · ' : '') + esc(c ? rel(c) : 'cadastro antigo') + '</span></div>'
+      + '<span class="tag ' + t + '">' + esc(TIPOS[t]) + '</span><a href="https://frilaone.com.br/?perfil=' + encodeURIComponent(u._id) + '" target="_blank" rel="noopener">ver</a></div>';
+  }).join('') || '<div class="vazio">Ninguém encontrado.</div>';
+}
+
+function nomeDe(uid){ for(var i = 0; i < DADOS.usuarios.length; i++){ if(DADOS.usuarios[i]._id === uid) return DADOS.usuarios[i].nome || '(sem nome)'; } return 'conta ' + String(uid || '').slice(0, 6); }
+function listaPend(){
+  var D = DADOS.denuncias;
+  if(D == null) $('d-lista').innerHTML = '<div class="vazio">Não consegui ler as denúncias.</div>';
+  else {
+    var P = D.filter(function(d){ return (d.status || 'pendente') === 'pendente'; }).sort(function(a, b){ return toMs(b.ts) - toMs(a.ts); });
+    $('d-lista').innerHTML = P.length ? P.map(function(d){
+      return '<div class="den"><b>' + esc(nomeDe(d.denunciadoUid)) + '</b> <span class="s">denunciado por ' + esc(nomeDe(d.denuncianteUid)) + ' · ' + esc(rel(toMs(d.ts))) + '</span><br/>'
+        + '<span class="tag">' + esc(d.motivo || 'sem motivo') + '</span> <span class="s">' + esc(d.contexto || '') + '</span>'
+        + (d.detalhes ? '<br/><span class="s">' + esc(d.detalhes) + '</span>' : '') + '</div>';
+    }).join('') : '<div class="vazio">✅ Nenhuma denúncia pendente.</div>';
+  }
+  var V = DADOS.verif;
+  if(V == null) $('v-lista').innerHTML = '<div class="vazio">Não consegui ler as verificações.</div>';
+  else $('v-lista').innerHTML = V.length ? '<div class="s" style="margin-bottom:6px">' + V.length + ' enviada' + (V.length === 1 ? '' : 's') + ' (CPF e selfie não aparecem aqui, por segurança)</div>'
+    + V.sort(function(a, b){ return toMs(b.dataEnvio) - toMs(a.dataEnvio); }).slice(0, 30).map(function(v){
+      return '<div class="den"><b>' + esc(nomeDe(v.uid)) + '</b> <span class="s">' + esc(rel(toMs(v.dataEnvio))) + '</span> <span class="tag">' + (v.cpfValido === true ? 'CPF válido' : 'CPF a conferir') + '</span></div>';
+    }).join('') : '<div class="vazio">Nenhuma verificação enviada.</div>';
+}
+</script>
+</body>
+</html>
